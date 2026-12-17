@@ -45,7 +45,6 @@
 
         private void Awake()
         {
-            ContentManager.Instance.RegisterManager<CameraManager>(this);
             _originalPos = _anchor.transform.localPosition;
             _playerManager = ContentManager.Instance.Player;
             _playerInst = _playerManager.GetCurrentPlayer();
@@ -72,15 +71,6 @@
                 return;
 
             CameraDetectShake();
-        }
-
-        public void FollowPlayer()
-        {
-            Vector3 followOffset = new Vector3(_xBaseOffset, _yBaseOffset, _zBaseOffset);
-            Vector3 rotatedOffset = _playerFollow.rotation * followOffset;
-            Vector3 targetPos = _playerFollow.position + rotatedOffset;
-            Vector3 playerPos = Vector3.SmoothDamp(_anchor.transform.position, targetPos, ref _cameraFollowVelocity, _cameraFollowDelay, _cameraMaxSpeed, Time.deltaTime);
-            _anchor.position = playerPos;
         }
 
         /// <summary>

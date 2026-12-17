@@ -85,6 +85,7 @@
     {
         public ManagerPrefabs managerPrefabs;
         public UIPrefabs uiPrefabs;
+        public PlayerPrefabs playerPrefabs;
     }
 
     [System.Serializable]
@@ -100,5 +101,12 @@
     [System.Serializable]
     public class UIPrefabs
     {
+        public GameObject touchParticle_P;
+    }
+    
+    [System.Serializable]
+    public class PlayerPrefabs
+    {
+        public Player player_P;
     }
 }

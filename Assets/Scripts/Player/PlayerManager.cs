@@ -8,7 +8,7 @@
 
     public class PlayerManager : MonoBehaviour
     {
-        [SerializeField] private Player _player_P;
+        private Player _player_P;
         [SerializeField] private float _playerHeight;
 
         private List<Player> _players;
@@ -16,6 +16,7 @@
         private void Awake()
         {
             _players = new List<Player>();
+            _player_P = ContentManager.Instance.prefabs.playerPrefabs.player_P;
             
             if (HelperFunctions.TryInstantiate(
                 _player_P,

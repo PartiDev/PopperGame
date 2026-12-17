@@ -72,13 +72,13 @@ namespace Assets.Scripts.Generic
         private void InstantiateManagers()
         {
             // Order is important !
-            if (HelperFunctions.TryInstantiate(ContentManager.Instance.prefabs.managerPrefabs.pauseManager_P, out var pause, "PauseManager"))
-            {
-                ContentManager.Instance.RegisterManager(pause);
-            }
             if (HelperFunctions.TryInstantiate(ContentManager.Instance.prefabs.managerPrefabs.uiManager_P, out var ui, "UIManager"))
             {
                 ContentManager.Instance.RegisterManager(ui);
+            }
+            if (HelperFunctions.TryInstantiate(ContentManager.Instance.prefabs.managerPrefabs.pauseManager_P, out var pause, "PauseManager"))
+            {
+                ContentManager.Instance.RegisterManager(pause);
             }
             if (HelperFunctions.TryInstantiate(ContentManager.Instance.prefabs.managerPrefabs.playerManager_P, out var player, "PlayerManager"))
             {

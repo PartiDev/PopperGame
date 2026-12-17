@@ -1,26 +1,36 @@
-﻿namespace Assets.Scripts.Helpers
+﻿
+namespace Assets.Scripts.Helpers
 {
     using UnityEngine;
 
     public class DestroyAfter : MonoBehaviour
     {
-        private float _destroyAfterSeconds;
+        [SerializeField] private float _destroyAfterSeconds = 2f;
+        [SerializeField] private bool _waitForInit = false;
+
         private bool _init;
 
-        public void OnAwake(float destroyAfterSeconds)
+        private void Awake()
         {
-            _destroyAfterSeconds = destroyAfterSeconds;
-            _init = true;
+            _init = !_waitForInit;
         }
 
-        public void Update()
+        private void Update()
         {
+            if (!_init)
+                return;
+
             _destroyAfterSeconds -= Time.deltaTime;
 
-            if (_destroyAfterSeconds <= 0)
+            if (_destroyAfterSeconds <= 0f)
             {
                 Destroy(gameObject);
             }
+        }
+
+        public void Init()
+        {
+            _init = true;
         }
     }
 }

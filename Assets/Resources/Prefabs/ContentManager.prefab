@@ -46,8 +46,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Generic.ContentManager
   prefabs:
     managerPrefabs:
-      inputManager_P: {fileID: 0}
-      playerManager_P: {fileID: 0}
-      cameraManager_P: {fileID: 0}
-      uiManager_P: {fileID: 0}
-      pauseManager_P: {fileID: 0}
+      inputManager_P: {fileID: 4082087334514090822, guid: 43e77471eb64a674dbf6eaf1aa2a8ac9, type: 3}
+      playerManager_P: {fileID: 1291841085726596748, guid: e2914f880ed25824da8a8c7ff9016c7b, type: 3}
+      cameraManager_P: {fileID: 5488301209981305391, guid: 2ccc58f6076e49d40a6be07037c771cc, type: 3}
+      uiManager_P: {fileID: 2501751010857684150, guid: 97f6b33cf13422c4dbd5b433108d8eb1, type: 3}
+      pauseManager_P: {fileID: 1809310611973575926, guid: 289582d53fffb52468917fc97c3144b3, type: 3}
+    uiPrefabs:
+      touchParticle_P: {fileID: 4684391060854876513, guid: 13c8dfe71b4bd144d90e45916baae6b8, type: 3}
+    playerPrefabs:
+      player_P: {fileID: -5760698459602550443, guid: 0429f32c3a3632f448fe2a5d31beeaeb, type: 3}

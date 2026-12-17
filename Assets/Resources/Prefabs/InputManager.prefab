@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1021552932552504569}
   - component: {fileID: 4082087334514090822}
+  - component: {fileID: -2416067895613085891}
   m_Layer: 0
   m_Name: InputManager
   m_TagString: Untagged
@@ -44,3 +45,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4102594bb31b5d344bd5768e3db6a9e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Generic.InputManager
+  touchParticleCooldown: {fileID: -2416067895613085891}
+  inputRegLayer:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &-2416067895613085891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7134115659998752983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d252cce08e5f7e4e99dc36405b8a565, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Helpers.Cooldown
+  maxCooldown: 0.04
+  startOnAwake: 0

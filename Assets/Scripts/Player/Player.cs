@@ -1,5 +1,6 @@
 ﻿namespace Assets.Scripts.Player
 {
+    using Assets.Scripts.Helpers;
     using Generic;
     using UnityEngine;
 
@@ -7,13 +8,9 @@
     {
         [Header("References")]
         [SerializeField] private Rigidbody _rb;
-
-        [Header("Movement")]
         [SerializeField] private float _movementSpeed;
-        [SerializeField] private float _groundedDist;
+        [SerializeField] private Cooldown shootCooldown;
         private Vector2 _movementPos;
-        private Vector3 _camForward;
-        private Vector3 _camRight;
 
         private PlayerState _playerState = PlayerState.Active;
 
@@ -52,8 +49,6 @@
             if (!CanMove())
                 return;
 
-            HandleCooldowns();
-
         }
 
         private void FixedUpdate()
@@ -63,9 +58,8 @@
 
             if (!CanMove())
                 return;
+            
 
-            // RB APPLICATION
-            RegularMovement();
         }
 
         private void RegularMovement()
@@ -75,19 +69,28 @@
             _rb.linearVelocity = newVelocity;
         }
 
-        public void UpdateRotation(float moveRotation, Transform followingCamera)
+        public void UpdateRotation(float moveRotation)
         {
-            _camForward = followingCamera.forward;
-            _camRight = followingCamera.right;
-
             Vector3 rot = Vector3.zero;
             rot.y = moveRotation;
             Quaternion targetRot = Quaternion.Euler(rot);
             _rb.transform.localRotation = targetRot;
         }
 
-        private void HandleCooldowns()
+        public void ShootToward(Vector3 target)
         {
+            if (shootCooldown.IsOffCooldown)
+            {
+                Vector3 dir = new Vector3(target.x - transform.position.x, 0, target.z - transform.position.z);
+                Quaternion quaternion = Quaternion.LookRotation(dir);
+
+                PlayerBullet playerBullet = Instantiate(playerBullet_P, transform.position, quaternion);
+                projectile.SpawnBullet(isPoweredUp, playerState.IsFrozenUpActive(), playerSkinManager.currentBulletSkin);
+
+                // anim
+
+                shootCooldown.ResetCooldown();
+            }
         }
 
         public void OnDeath()

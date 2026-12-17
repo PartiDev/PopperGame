@@ -9,7 +9,7 @@
     public class UIManager : MonoBehaviour
     {
         [Header("PlayerPanel")]
-        [SerializeField] private GameObject _interactTextObj;
+        [SerializeField] private GameObject _mainPanel;
 
         [Header("Pause")]
         [SerializeField] private GameObject _pausePanel;
@@ -18,9 +18,11 @@
 
         private PlayerManager _playerManager;
 
+        private GameObject touchParticlePrefab;
+
         private void Awake()
         {
-            ContentManager.Instance.RegisterManager<UIManager>(this);
+            touchParticlePrefab = ContentManager.Instance.prefabs.uiPrefabs.touchParticle_P;
         }
 
         private void Update()
@@ -51,6 +53,11 @@
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+        }
+
+        public void ShowTouchParticle(Vector2 location)
+        {
+            GameObject.Instantiate(touchParticlePrefab, location, Quaternion.identity, _mainPanel.transform);
         }
     }
 }
