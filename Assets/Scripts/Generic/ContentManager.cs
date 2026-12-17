@@ -108,5 +108,6 @@
     public class PlayerPrefabs
     {
         public Player player_P;
+        public PlayerBullet playerBullet_P;
     }
 }

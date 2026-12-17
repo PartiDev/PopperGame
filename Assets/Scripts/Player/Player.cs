@@ -14,7 +14,7 @@
 
         private PlayerState _playerState = PlayerState.Active;
 
-        private PauseManager _pauseManager => ContentManager.Instance.Pause;
+        private PlayerBullet playerBullet_P;
 
         public PlayerState GetPlayerState()
         {
@@ -40,12 +40,14 @@
         {
             return _playerState == PlayerState.Active;
         }
+        
+        private void Awake()
+        {
+            playerBullet_P = ContentManager.Instance.prefabs.playerPrefabs.playerBullet_P;
+        }
 
         private void Update()
         {
-            if (_pauseManager.IsPaused())
-                return;
-
             if (!CanMove())
                 return;
 
@@ -53,13 +55,8 @@
 
         private void FixedUpdate()
         {
-            if (_pauseManager.IsPaused())
-                return;
-
             if (!CanMove())
                 return;
-            
-
         }
 
         private void RegularMovement()
@@ -85,11 +82,10 @@
                 Quaternion quaternion = Quaternion.LookRotation(dir);
 
                 PlayerBullet playerBullet = Instantiate(playerBullet_P, transform.position, quaternion);
-                projectile.SpawnBullet(isPoweredUp, playerState.IsFrozenUpActive(), playerSkinManager.currentBulletSkin);
+                playerBullet.Initiate();
 
                 // anim
-
-                shootCooldown.ResetCooldown();
+                shootCooldown.Activate();
             }
         }
 
